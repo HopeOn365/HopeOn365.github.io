@@ -72,7 +72,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav" aria-label="주요 메뉴">
         <a class="navbar-brand js-scroll-trigger" href="../index.html#page-top">
             <span class="d-flex d-lg-none align-items-center gap-2">
-                <img class="img-profile-mobile rounded-circle" src="../assets/img/profile.jpg" alt="" width="36" height="36" />
+                <img class="img-profile-mobile rounded-circle" src="../assets/img/profile.jpg" alt="양재일 프로필 사진" width="36" height="36" />
                 양재일
             </span>
             <span class="d-none d-lg-block">
@@ -113,14 +113,35 @@
                 <p class="lead fw-bold mb-3">
                     보유 비중과 목표 비중의 괴리를 계산해 매수·매도 제안을 자동으로 산출합니다.
                 </p>
-                <p class="mb-4">
-                    은행·컨설팅에서 다뤄 온 <strong>자산 배분 원칙</strong>을 Python으로 구현한 프로젝트입니다.
-                    현재는 주문 실행 없이 <strong>제안(propose)</strong>만 생성하며, 데모 잔고로 동작을 검증할 수 있습니다.
-                </p>
                 <p class="mb-5">
                     공개 페이지:
                     <a href="https://hopeon365.github.io/projects/core-rebalancer.html">https://hopeon365.github.io/projects/core-rebalancer.html</a>
                 </p>
+
+                <h2 class="h3 mb-3">개요</h2>
+                <p class="mb-5">
+                    은행·컨설팅에서 다뤄 온 <strong>자산 배분 원칙</strong>을 Python으로 구현한 프로젝트입니다.
+                    SPY·QQQ·SGOV 핵심 비중을 유지하고 위성 ETF는 상한으로 관리합니다.
+                    현재는 주문 실행 없이 <strong>제안(propose)</strong>만 생성하며, 데모 잔고로 동작을 검증합니다.
+                </p>
+
+                <h2 class="h3 mb-3">목표</h2>
+                <ul class="mb-5">
+                    <li>목표 비중(CORE_WEIGHTS)과 현재 비중의 괴리(drift)를 자동 계산</li>
+                    <li>허용 밴드(±5%p) 이탈 시 BUY/SELL 수량 제안</li>
+                    <li>콘솔·JSON 리포트로 의사결정 근거를 남김 (execute 모드는 향후 연동)</li>
+                </ul>
+
+                <h2 class="h3 mb-3">사용 기술</h2>
+                <p class="mb-5">Python 3 · python-dotenv · dataclass · argparse · GitHub Pages</p>
+
+                <h2 class="h3 mb-3">주요 기능</h2>
+                <ul class="mb-5">
+                    <li><code>CORE_WEIGHTS</code> 파싱·검증 (<code>config.py</code>)</li>
+                    <li>비중·괴리 계산 및 BUY/SELL/HOLD 제안 (<code>CoreRebalancer.build_plan</code>)</li>
+                    <li>위성 비중 상한 점검, 최소 주문 금액 가드</li>
+                    <li><code>--demo</code> 샘플 잔고 실행 및 JSON 저장</li>
+                </ul>
 
                 <h2 class="h3 mb-3">목표 비중</h2>
                 <div class="table-responsive mb-5">
@@ -176,6 +197,32 @@
                     <li><code>run_core_rebalance.py</code> — 실행 진입점 (<code>--demo</code> / 실잔고)</li>
                     <li><code>.env</code> / <code>.env.example</code> — 기본값 블록</li>
                 </ul>
+
+                <h2 class="h3 mb-3">코드 스니펫 · 주요 함수</h2>
+                <p class="mb-2"><strong>1) 목표 비중 파싱</strong> — <code>config._parse_core_weights</code></p>
+                <pre class="demo-output mb-4">def _parse_core_weights(raw: str) -&gt; Dict[str, float]:
+    """예: SPY:0.30,QQQ:0.25,SGOV:0.20"""
+    weights: Dict[str, float] = {}
+    for part in (raw or "").split(","):
+        part = part.strip()
+        if not part or ":" not in part:
+            continue
+        ticker, value = part.split(":", 1)
+        ticker = ticker.strip().upper()
+        weight = float(value.strip())
+        if ticker and weight &gt;= 0:
+            weights[ticker] = weight
+    return weights</pre>
+                <p class="mb-2"><strong>2) 괴리 계산 → BUY/SELL 제안</strong> — <code>CoreRebalancer.build_plan</code></p>
+                <pre class="demo-output mb-5">current_w = current_value / total_equity
+drift = current_w - target_w
+target_value = total_equity * target_w
+delta_value = target_value - current_value
+
+if abs(drift) &gt; self.band:
+    side = "BUY" if delta_value &gt; 0 else "SELL"
+    suggested_qty = int(math.floor(abs(delta_value) / price))
+    # 최소 주문 금액 미달 시 HOLD로 유지</pre>
 
                 <h2 class="h3 mb-3">동작 흐름</h2>
                 <ol class="mb-5 list-unstyled">

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="CORE Weights Rebalancer — SPY/QQQ/SGOV 목표 비중 리밸런스 제안(propose) 프로젝트 소개" />
+    <meta name="author" content="양재일" />
+    <title>CORE Weights Rebalancer | 양재일 포트폴리오</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Saira+Extra+Condensed:wght@500;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../css/styles.css" rel="stylesheet" />
+    <style>
+        .project-hero-kicker {
+            font-family: "Saira Extra Condensed", sans-serif;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--bs-primary);
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+        .weight-table th,
+        .weight-table td {
+            vertical-align: middle;
+        }
+        .demo-box {
+            border-left: 4px solid var(--bs-primary);
+            background: #faf7f5;
+            padding: 1.25rem 1.5rem;
+        }
+        .file-list code {
+            color: #824027;
+        }
+        .back-link {
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        pre.demo-output {
+            background: #2b3035;
+            color: #f8f9fa;
+            border-radius: 0.5rem;
+            padding: 1.25rem;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.75rem;
+            height: 1.75rem;
+            border-radius: 50%;
+            background: var(--bs-primary);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body id="page-top">
+    <a class="skip-link" href="#overview">본문 바로가기</a>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav" aria-label="주요 메뉴">
+        <a class="navbar-brand js-scroll-trigger" href="../index.html#page-top">
+            <span class="d-flex d-lg-none align-items-center gap-2">
+                <img class="img-profile-mobile rounded-circle" src="../assets/img/profile.jpg" alt="" width="36" height="36" />
+                양재일
+            </span>
+            <span class="d-none d-lg-block">
+                <img class="img-fluid img-profile rounded-circle mx-auto mb-2" src="../assets/img/profile.jpg" alt="곤색 정장 차림의 양재일 프로필 사진" width="160" height="160" />
+            </span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive"
+            aria-controls="navbarResponsive" aria-expanded="false" aria-label="메뉴 열기">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="../index.html#about">소개</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html#experience">경력</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html#education">학력</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html#skills">역량</a></li>
+                <li class="nav-item"><a class="nav-link active" href="../index.html#projects" aria-current="page">프로젝트</a></li>
+                <li class="nav-item"><a class="nav-link" href="../index.html#certifications">자격</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container-fluid p-0">
+        <section class="resume-section" id="overview">
+            <div class="resume-section-content">
+                <p class="mb-3">
+                    <a class="back-link" href="../index.html#projects"><i class="fas fa-arrow-left me-1"></i>프로젝트 목록으로</a>
+                </p>
+                <p class="project-hero-kicker mb-2">Project · Propose Only</p>
+                <h1 class="mb-2">
+                    CORE Weights
+                    <span class="text-primary">Rebalancer</span>
+                </h1>
+                <div class="subheading mb-4">
+                    SPY / QQQ / SGOV 목표 비중 리밸런스 제안 시스템 (1차)
+                </div>
+                <p class="lead fw-bold mb-3">
+                    보유 비중과 목표 비중의 괴리를 계산해 매수·매도 제안을 자동으로 산출합니다.
+                </p>
+                <p class="mb-4">
+                    은행·컨설팅에서 다뤄 온 <strong>자산 배분 원칙</strong>을 Python으로 구현한 프로젝트입니다.
+                    현재는 주문 실행 없이 <strong>제안(propose)</strong>만 생성하며, 데모 잔고로 동작을 검증할 수 있습니다.
+                </p>
+                <p class="mb-5">
+                    공개 페이지:
+                    <a href="https://hopeon365.github.io/projects/core-rebalancer.html">https://hopeon365.github.io/projects/core-rebalancer.html</a>
+                </p>
+
+                <h2 class="h3 mb-3">목표 비중</h2>
+                <div class="table-responsive mb-5">
+                    <table class="table table-bordered weight-table align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col">구분</th>
+                                <th scope="col">티커</th>
+                                <th scope="col">목표</th>
+                                <th scope="col">설명</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td rowspan="3">Core</td>
+                                <td>SPY</td>
+                                <td><strong>30%</strong></td>
+                                <td>미국 대형주 ETF</td>
+                            </tr>
+                            <tr>
+                                <td>QQQ</td>
+                                <td><strong>25%</strong></td>
+                                <td>나스닥100 ETF</td>
+                            </tr>
+                            <tr>
+                                <td>SGOV</td>
+                                <td><strong>20%</strong></td>
+                                <td>단기 국채(현금성 parking)</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">Core 합계</td>
+                                <td><strong>75%</strong></td>
+                                <td>고정 목표 비중</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">Satellite 상한</td>
+                                <td><strong>25%</strong></td>
+                                <td>동적 추천 ETF 최대 비중</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">허용 괴리 / 모드</td>
+                                <td><strong>±5%p / propose</strong></td>
+                                <td>밴드 이탈 시에만 제안</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 class="h3 mb-3">구성 파일</h2>
+                <ul class="file-list mb-5">
+                    <li><code>config.py</code> — <code>CORE_WEIGHTS</code>, 밴드, 위성 상한, 모드 설정 + 검증/출력</li>
+                    <li><code>core_rebalancer.py</code> — 비중·괴리 계산, BUY/SELL 제안, 리포트</li>
+                    <li><code>run_core_rebalance.py</code> — 실행 진입점 (<code>--demo</code> / 실잔고)</li>
+                    <li><code>.env</code> / <code>.env.example</code> — 기본값 블록</li>
+                </ul>
+
+                <h2 class="h3 mb-3">동작 흐름</h2>
+                <ol class="mb-5 list-unstyled">
+                    <li class="mb-3"><span class="step-num">1</span>보유 스냅샷(평가금액·수량·가격)과 현금을 입력</li>
+                    <li class="mb-3"><span class="step-num">2</span>티커별 현재 비중 = 평가금액 ÷ 총자산</li>
+                    <li class="mb-3"><span class="step-num">3</span>목표 대비 괴리(|drift|)가 ±5%p를 넘으면 BUY/SELL 제안</li>
+                    <li class="mb-3"><span class="step-num">4</span>최소 주문 금액($50) 미만이면 HOLD로 유지</li>
+                    <li><span class="step-num">5</span>콘솔 리포트·JSON으로 결과 저장 (주문 API 미연동)</li>
+                </ol>
+
+                <h2 class="h3 mb-3">데모 실행 결과</h2>
+                <div class="demo-box mb-3">
+                    <p class="mb-2"><strong>샘플 잔고</strong> 총자산 $10,000 · 현금 $2,100</p>
+                    <ul class="mb-0">
+                        <li>SPY 36% → 목표 30% (<strong>+6%p 과다</strong>) → <strong>SELL</strong> 제안</li>
+                        <li>QQQ 25% → 목표 25% → HOLD</li>
+                        <li>SGOV 8% → 목표 20% (<strong>-12%p 부족</strong>) → <strong>BUY</strong> 제안</li>
+                        <li>위성(XLF) 10% / 상한 25% — 정상 범위</li>
+                    </ul>
+                </div>
+                <pre class="demo-output mb-5">python run_core_rebalance.py --demo
+
+목표비중: SPY=30%, QQQ=25%, SGOV=20%
+밴드: ±5%p | mode=propose
+
+SPY: 현재 36.0% → 목표 30% (괴리 +6.0%p)  → SELL 1주
+QQQ: 현재 25.0% → 목표 25% (괴리 +0.0%p)  → HOLD
+SGOV: 현재 8.0% → 목표 20% (괴리 -12.0%p) → BUY 12주
+
+리밸런스 필요</pre>
+
+                <h2 class="h3 mb-3">실행 방법</h2>
+                <pre class="demo-output mb-5">cd core-rebalancer
+pip install -r requirements.txt
+python run_core_rebalance.py --demo
+python run_core_rebalance.py --demo --json out/core_rebalance.json
+python config.py</pre>
+
+                <h2 class="h3 mb-3">다음 단계</h2>
+                <ol class="mb-5">
+                    <li>KIS 주문 API에 <code>execute</code> 모드 연결</li>
+                    <li>스케줄러·텔레그램으로 리밸런스 리포트 자동 발송</li>
+                    <li>Risk-Off 시 SGOV 목표 비중 자동 상향</li>
+                </ol>
+
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <a class="btn btn-outline-primary" href="../index.html#projects">포트폴리오 홈</a>
+                    <a class="btn btn-outline-dark" href="https://github.com/HopeOn365/HopeOn365.github.io" target="_blank" rel="noopener">GitHub 저장소</a>
+                    <a class="btn btn-outline-dark" href="https://github.com/HopeOn365/HopeOn365.github.io/tree/main/projects/core-rebalancer" target="_blank" rel="noopener">코드 폴더</a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer text-center small py-4">
+            &copy; 2026 양재일 ·
+            <a href="../index.html">hopeon365.github.io</a>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/scripts.js"></script>
+</body>
+</html>

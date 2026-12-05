@@ -1,4 +1,4 @@
-# CORE Weights Rebalancer (propose)
+# 미국 ETF 투자 리밸런서 (CORE Weights Rebalancer)
 
 개인 포트폴리오 과제용 — **핵심 ETF 목표 비중 리밸런서 1차 구현**입니다.  
 현재는 **제안(propose) 전용**이며, 주문 실행은 연동하지 않습니다.
